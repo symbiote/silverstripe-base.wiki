@@ -48,14 +48,14 @@ The final optional 'false' indicates whether to run dev/build. This is useful if
 
 Some examples
 
-\# Adds the sqlite3 module, without running dev/build at the end
-sqlite3 http://svn.silverstripe.com/open/modules/sqlite3/trunk false
+    \# Adds the sqlite3 module, without running dev/build at the end
+    sqlite3 http://svn.silverstripe.com/open/modules/sqlite3/trunk false
 
-\# Uses revision 107809 of the legacydatetimefields module
-legacydatetimefields:107809 http://svn.silverstripe.com/open/modules/legacydatetimefields/trunk
+    \# Uses revision 107809 of the legacydatetimefields module
+    legacydatetimefields:107809 http://svn.silverstripe.com/open/modules/legacydatetimefields/trunk
 
-\# Uses tag 0.1.0 of the memberprofiles module
-memberprofiles:master:0.1.0 git://github.com/ajshort/silverstripe-memberprofiles.git
+    \# Uses tag 0.1.0 of the memberprofiles module
+    memberprofiles:master:0.1.0 git://github.com/ajshort/silverstripe-memberprofiles.git
 
 ## Patch management
 
@@ -63,4 +63,4 @@ In some cases you will want to provide custom patches to dependent modules. As t
 
 For example
 
-    svn diff sapphire/ &gt; build/patches/sapphire.patch)
+    svn diff sapphire/ > build/patches/sapphire.patch)
