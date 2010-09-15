@@ -3,7 +3,8 @@ SilverStripe Australia Build Environment
 
 This build environment makes use of Phing to provide management in a few key areas
 
-* Module management
+* Required module management
+* Module version management
 * Module dependency management
 * Patch management for externally maintained packages
 * Various packaging options - Full developer environment, deployment packages for new site installations, update packages containing module + mysite updates, individual module packaging
