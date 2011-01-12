@@ -8,6 +8,7 @@ This build environment makes use of Phing to provide management in a few key are
 * Module dependency management
 * Patch management for externally maintained packages
 * Various packaging options - Full developer environment, deployment packages for new site installations, update packages containing module + mysite updates, individual module packaging
+* Server deployment over SSH (See the [[Deployment]] page for more information about setting this up)
 * Tweaked testing structure to allow for better integration with Hudson (and other CI tools) 
 
 Some of the important phing targets that can be executed
@@ -37,7 +38,7 @@ The build environment attempts to handle both the list of modules your project r
 
 The format for a module entry is as follows
 
-    [subpath/]modulename[:revision] gitUrl|svnUrl [false]
+    [subpath/]modulename[:revision] gitUrl|svnUrl [true]
 
 The first part here is the name of the module as it will appear in your project root; it is safe to use a path in this case so you can extract, for example, themes from a separate repository. This is useful to ensure that certain modules are in the correct directory path as required by the module
 
@@ -45,12 +46,12 @@ Following the modulename, the ":revision" can refer either to a specific SVN rev
 
 gitUrl|svnUrl is the git URL (git://xx, git@xx, etc) or SVN url used to checkout the module you are interested in.
 
-The final optional 'false' indicates whether to run dev/build. This is useful if you need certain modules to exist before others can successfully dev/build, or if you simply don't need to run dev/build until the last possible module is downloaded. 
+The final optional 'true' indicates whether to run explicity run dev/build after adding this module to the system. This is useful if you need to run dev/build after adding a particular module to ensure adding a module later succeeds (given that some module dependencies won't be able to find code otherwise). By default, the system will just run a single dev/build after all the modules have been downloaded. 
 
 Some examples
 
-    \# Adds the sqlite3 module, without running dev/build at the end
-    sqlite3 http://svn.silverstripe.com/open/modules/sqlite3/trunk false
+    \# Adds the trunk of the sqlite3 module
+    sqlite3 http://svn.silverstripe.com/open/modules/sqlite3/trunk
 
     \# Uses revision 107809 of the legacydatetimefields module
     legacydatetimefields:107809 http://svn.silverstripe.com/open/modules/legacydatetimefields/trunk
