@@ -38,7 +38,7 @@ The build environment attempts to handle both the list of modules your project r
 
 The format for a module entry is as follows
 
-    [subpath/]modulename[:revision] gitUrl|svnUrl [true]
+    [subpath/]modulename[:revision] gitUrl|svnUrl [execute_dev_build=false] [local=false]
 
 The first part here is the name of the module as it will appear in your project root; it is safe to use a path in this case so you can extract, for example, themes from a separate repository. This is useful to ensure that certain modules are in the correct directory path as required by the module
 
