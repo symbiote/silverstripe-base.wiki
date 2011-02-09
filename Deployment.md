@@ -6,7 +6,7 @@
   * **deploy.{target}.pass** - password of the user to deploy as. This is OPTIONAL. If not specified, you will be prompted to provide this
   * **deploy.{target}.path** - The path on the remote system to store deployments at. You then must link your webroot to **deploy.{target}.path**/current using a symlink AS THE DEPLOY USER
   * **deploy.{target}.apache-group** - The apache group on the remote server. It is assumed that deploy.user is in this group
-* Run an initial `phing deploy -Dfirst.deploy=true`, which will trigger a copy of the initial codebase. There will be errors, but these are skipped over make sure all the relevant structures are in place first. 
+* Run an initial `phing deploy -Ddeploy.first=true`, which will trigger a copy of the initial codebase. There will be errors, but these are skipped over make sure all the relevant structures are in place first. 
 * On the remote system, create a symlink from the webroot to the just deployed folder (via the deploy.path/current path, NOT directly to the releases folder)
 * Create the .htaccess and mysite/local.conf.php for the new system, and run dev/build. This should be enough to install the site and have it initially running
 * Run `phing deploy` from the source system again; this should now successfully run through (you'll see the usual dev/build output)
