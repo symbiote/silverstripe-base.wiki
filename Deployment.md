@@ -12,8 +12,7 @@ The overall process runs as follows
 * (Remote) All local system configuration files are copied from the *current* release to the new release
 * (Remote) dev/build is run, and the *current* symlink moved to the new release folder
 
-
-
+So, there's a few things you need to configure, and for now, it can only be run from the commandline
 
 * Edit the build.properties file as per normal. 
 * Note the following new config items
