@@ -1,3 +1,20 @@
+The **deploy** target of the phing build file is used to package up the codebase and deploy it to a remote server. This deployment process is somewhat modeled on capistrano's mechanism, but tailored for SilverStripe, whereby all releases are stored in a folder structure, with a symlink pointing to the 'current' release, which is then targetted by the Apache configuration. 
+
+The overall process runs as follows
+
+* The build package is created - this is either an incremental update package (typically the mysite, modules and themes directory, but each project can define what is in or out via the build.xml file), or a full deployment package
+* (Remote) The file structure is created on the remote host
+  * This file structure works out to be something like
+    * /data/deployments/prod/projectname/releases/yearmonthdayhourminutesecond
+* (Remote) If doing an incremental update, the *current* release is copied across to the new release folder
+* The package is uploaded to the target directory /data/deployments/prod/projectname/releases/current
+* (Remote) The package is extracted
+* (Remote) All local system configuration files are copied from the *current* release to the new release
+* (Remote) dev/build is run, and the *current* symlink moved to the new release folder
+
+
+
+
 * Edit the build.properties file as per normal. 
 * Note the following new config items
   * **deploy.targets** - a list of targets that can be sequentially deployed to, comma separated. Note that the targets specified here MUST match up with the targets in subsequent config. 
