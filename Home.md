@@ -66,3 +66,9 @@ In some cases you will want to provide custom patches to dependent modules. As t
 For example
 
     svn diff sapphire/ > build/patches/sapphire.patch)
+
+Git creates patches slightly differently - in this case, you need to create the patch from the module folder, and you'll need to explicitly tell it the module name when creating
+
+    git diff --dst-prefix=modulename/ > ../build/patches/modulename.patch
+
+which will prefix things appropriately for when the patch is created. 
