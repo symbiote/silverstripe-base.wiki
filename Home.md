@@ -1,4 +1,4 @@
-SilverStripe Australia Build Environment
+SilverStripe Australia Build Environment (Ozzy)
 ----------------------------------------
 
 This build environment makes use of Phing to provide management in a few key areas
@@ -20,21 +20,30 @@ Some of the important phing targets that can be executed
 * update-package - Creates a package that excludes several diretories that can be used for extracting over the top of existing installs
 * backup - Takes a database dump of the site before packaging
 
-After cloning the repository, you should
+## Creating a new project using Ozzy
 
-* Delete the .git directory! You'll eventually add this project to a new location, meaning it is unnecessary to keep the existing git info(1).
+You can create a new project using Ozzy as a basis by using composer as follows
+
+    composer create-project -s dev silverstripe/ozzy {your_project_name}
+
+This will create the project ready for development, with the 
+
 * Edit the build.xml file and change the project name from rename-me to something more accurate
 * Copy the build/build.properties.sample file to build/build.properties
-* Edit that file and make any necessary adjustments. In particular, change the rewrite.base variable to match your webroot
-* Edit the build/dependent-modules.default and add in any additional modules you may need (see the section below on module management).
+* Edit the composer.json and/or build/dependent-modules.default and add in any additional modules you may need (see the section below on module management).
 * Run phing, which will fetch all needed modules and run a dev/build for the first time
-* Visit http://localhost/pathname/dev/build to ensure all caches are built correctly for the web
+* Visit http://localhost/pathname/ 
 
-(1)If you're wanting to get any future updates to the build environment, you can add the silverstripe-base project as a separate git "remote" and cherry-pick relevant commits. 
 
 ## Module management
 
 The build environment attempts to handle both the list of modules your project relies on, as well as the order they are installed to ensure dependencies are met. 
+
+The project uses two methods for doing this: composer (SilverStripe 3.0 and later) and a custom dependent-modules definition format. 
+
+For composer based modules, enter entries in the composer.json file; the `phing` build script will take care of running composer for you. 
+
+For non-composer modules, use the build/dependent-modules file, with the following format
 
 The format for a module entry is as follows
 
