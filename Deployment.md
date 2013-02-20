@@ -24,8 +24,8 @@ So, there's a few things you need to configure, and for now, it can only be run 
   * **deploy.{target}.apache-group** - The apache group on the remote server. It is assumed that deploy.user is in this group
 * Run an initial `phing deploy -Ddeploy.first=true`, which will trigger a copy of the initial codebase. There will be errors, but these are skipped over make sure all the relevant structures are in place first. 
 * On the remote system, create a symlink from the webroot to the just deployed folder (via the deploy.path/current path, NOT directly to the releases folder)
-* Create the .htaccess and mysite/local.conf.php for the new system, and run dev/build. This should be enough to install the site and have it initially running
+* Create the .htaccess and mysite/local.conf.php for the new system, and run dev/build. This should be enough to install the site and have it initially running - use build/configs/silverstripe/local.conf.sample.php and build/configs/silverstripe/htaccess-sample for examples of what these should contain
 * Run `phing deploy` from the source system again; this should now successfully run through (you'll see the usual dev/build output)
 * Verify that the /current symlink has moved to the new release
-* Verify that the mysite/scripts/{date}.sql file exists in the PREVIOUS release folder. 
+* Verify that the mysite/scripts/{date}.sql.gz file exists in the PREVIOUS release folder. 
 * The site should still be running with whatever changes were in that release. 
