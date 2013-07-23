@@ -81,3 +81,30 @@ Git creates patches slightly differently - in this case, you need to create the 
     git diff --dst-prefix=modulename/ > ../build/patches/modulename.patch
 
 which will prefix things appropriately for when the patch is created. 
+
+## Testing options
+
+An example test config that allows for executing tests a little faster
+
+Create ssautesting/testing.conf.php with something like
+
+'''php
+
+<?php
+
+global $TESTING_CONFIG;
+$TESTING_CONFIG = array(
+    "database" => "ss_tmpdb_silverstripe_testing",
+	"reporter" => "CliTestReporter",
+	"logfile" => "ssautesting/logs/testsuite.xml",
+ 	'type'		=> 'SQLite3Database',
+	'path'		=> ASSETS_PATH . '/.sqlitedb/',
+	'key'		=> 'SQLite3DatabaseKey',
+	'memory'	=> false
+);
+
+'''
+
+To run completely in memory, change the 'memory' option to 'true'. 
+
+Instead of running in memory, you can also pass build=0 as a URL parameter (or on the command line) to skip rebuilding the database. 
