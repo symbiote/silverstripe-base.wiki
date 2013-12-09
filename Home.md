@@ -78,7 +78,7 @@ For example
 
 Git creates patches slightly differently - in this case, you need to create the patch from the module folder, and you'll need to explicitly tell it the module name when creating
 
-    git diff --dst-prefix=modulename/ > ../build/patches/modulename.patch
+    git diff --no-prefix modulename > ../build/patches/modulename.patch
 
 which will prefix things appropriately for when the patch is created. 
 
