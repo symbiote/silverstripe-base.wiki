@@ -108,3 +108,15 @@ $TESTING_CONFIG = array(
 To run completely in memory, change the 'memory' option to 'true'. 
 
 Instead of running in memory, you can also pass build=0 as a URL parameter (or on the command line) to skip rebuilding the database. 
+
+## Updating to "new" build structure
+
+To update a project to use the new silverstripe-build module;
+
+```
+$ git rm -r build/
+$ wget https://github.com/silverstripe-australia/silverstripe-base/raw/master/build.xml
+$ vi build.xml #replace project name in the updated build.xml to what it was previously
+```
+
+
