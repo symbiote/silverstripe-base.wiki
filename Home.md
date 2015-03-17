@@ -121,5 +121,7 @@ $ wget https://github.com/silverstripe-australia/silverstripe-base/raw/master/bu
 $ vi build.xml #replace project name in the updated build.xml to what it was previously
 $ composer require silverstripe-australia/build
 $ composer require silverstripe-australia/ssautesting
+$ echo build/ >> .gitignore
+$ echo ssautesting/ >> .gitignore
 ```
 
