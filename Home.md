@@ -116,10 +116,10 @@ To update a project to use the new silverstripe-build module;
 ```
 $ git rm -r build/
 $ git rm -r ssautesting/
+$ git commit -m "Removed obsoleted build/testing modules"
 $ wget https://github.com/silverstripe-australia/silverstripe-base/raw/master/build.xml
 $ vi build.xml #replace project name in the updated build.xml to what it was previously
 $ composer require silverstripe-australia/build
 $ composer require silverstripe-australia/ssautesting
 ```
-
 
