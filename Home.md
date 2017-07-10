@@ -1,4 +1,4 @@
-SilverStripe Australia Build Environment (Ozzy)
+Symbiote Build Environment
 ----------------------------------------
 
 This build environment makes use of Phing to provide management in a few key areas
@@ -20,11 +20,11 @@ Some of the important phing targets that can be executed
 * update-package - Creates a package that excludes several diretories that can be used for extracting over the top of existing installs
 * backup - Takes a database dump of the site before packaging
 
-## Creating a new project using Ozzy
+## Creating a new project
 
-You can create a new project using Ozzy as a basis by using composer as follows
+You can create a new project by using composer as follows
 
-    composer create-project -s dev silverstripe/ozzy {your_project_name}
+    composer create-project -s dev symbiote/silverstripe-base {your_project_name}
 
 This will create the project ready for development, with the 
 
@@ -88,7 +88,7 @@ An example test config that allows for executing tests a little faster
 
 Create ssautesting/testing.conf.php with something like
 
-'''php
+```php
 
 <?php
 
@@ -103,7 +103,7 @@ $TESTING_CONFIG = array(
 	'memory'	=> false
 );
 
-'''
+```
 
 To run completely in memory, change the 'memory' option to 'true'. 
 
