@@ -86,7 +86,7 @@ which will prefix things appropriately for when the patch is created.
 
 An example test config that allows for executing tests a little faster
 
-Create ssautesting/testing.conf.php with something like
+Create test-assist/testing.conf.php with something like
 
 ```php
 
@@ -96,7 +96,7 @@ global $TESTING_CONFIG;
 $TESTING_CONFIG = array(
     "database" => "ss_tmpdb_silverstripe_testing",
 	"reporter" => "CliTestReporter",
-	"logfile" => "ssautesting/logs/testsuite.xml",
+	"logfile" => "test-assist/logs/testsuite.xml",
  	'type'		=> 'SQLite3Database',
 	'path'		=> ASSETS_PATH . '/.sqlitedb/',
 	'key'		=> 'SQLite3DatabaseKey',
@@ -108,20 +108,3 @@ $TESTING_CONFIG = array(
 To run completely in memory, change the 'memory' option to 'true'. 
 
 Instead of running in memory, you can also pass build=0 as a URL parameter (or on the command line) to skip rebuilding the database. 
-
-## Updating to "new" build structure
-
-To update a project to use the new silverstripe-build module;
-
-```
-$ git rm -r build/
-$ git rm -r ssautesting/
-$ git commit -m "Removed obsoleted build/testing modules"
-$ wget https://github.com/silverstripe-australia/silverstripe-base/raw/master/build.xml
-$ vi build.xml #replace project name in the updated build.xml to what it was previously
-$ composer require silverstripe-australia/build
-$ composer require silverstripe-australia/ssautesting
-$ echo build/ >> .gitignore
-$ echo ssautesting/ >> .gitignore
-```
-
